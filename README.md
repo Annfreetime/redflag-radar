@@ -1,5 +1,4 @@
-[README.md](https://github.com/user-attachments/files/36854122/README.md)
-# redflag-radar# 財報地雷雷達 RedFlagRadar — 15 分鐘零維運上線指南
+# 財報地雷雷達 RedFlagRadar — 15 分鐘零維運上線指南
 
 這包檔案是**專案一（方案 2）**的完整最小可行系統（MVP），完全不需要租伺服器、不需要寫程式，全部跑在免費額度上。
 

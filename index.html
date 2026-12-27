@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>財報地雷雷達 RedFlagRadar｜SEC 異常申報與內部人預警</title>
+  <meta name="description" content="每日自動掃描美股 SEC 8-K 換會計師、高管閃辭與 Form 4 內部人異常交易，以刑警排雷思維幫價值投資人避開地雷股。" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --high: #ef4444;
+      --med: #f59e0b;
+      --low: #10b981;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container { max-width: 980px; margin: 0 auto; padding: 28px 20px 64px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 24px;
+      margin-bottom: 24px;
+    }
+    .badge-top {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 15px; max-width: 720px; }
+    .cta-box {
+      margin-top: 20px;
+      background: linear-gradient(135deg, #172554, #1e293b);
+      border: 1px solid #3b82f6;
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .cta-box p { font-size: 14px; color: #dbeafe; }
+    .cta-btn {
+      background: #3b82f6;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 22px 0;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .tab.active { background: var(--accent); color: #0b1120; border-color: var(--accent); }
+    .search {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      min-width: 220px;
+    }
+    .meta-bar { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+    .grid { display: grid; gap: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .card.HIGH { border-left-color: var(--high); }
+    .card.MEDIUM { border-left-color: var(--med); }
+    .card.LOW { border-left-color: var(--low); }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .pill.HIGH { background: rgba(239, 68, 68, 0.16); color: #fca5a5; }
+    .pill.MEDIUM { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
+    .pill.LOW { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+    .company { font-size: 13px; color: var(--accent); font-weight: 700; }
+    .headline { font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+    .q-list { display: grid; gap: 8px; font-size: 14px; color: #cbd5e1; }
+    .q-item strong { color: #f8fafc; }
+    .card-foot {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #1f2937;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .card-foot a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge-top">SEC EDGAR 每日自動掃描 × 刑警排雷框架</span>
+      <h1>財報地雷雷達 RedFlagRadar</h1>
+      <p class="subtitle">每天自動過濾美股 8-K（換會計師、高管閃辭、財報重編）與 Form 4 內部人異動，用「刑警排雷 3 問」幫價值投資人在第一時間避開致命虧損。</p>
+      <div class="cta-box">
+        <div>
+          <strong>每週日免費收《本週最危險 3 檔財報警訊》電子報</strong>
+          <p>直接替換右側按鈕連結為你的 Beehiiv / Substack 訂閱頁，即可全自動收集名單與變現。</p>
+        </div>
+        <a class="cta-btn" href="#subscribe-link-placeholder" target="_blank" rel="noopener">免費訂閱週報 →</a>
+      </div>
+    </header>
+
+    <div class="controls">
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-filter="ALL">全部警訊</button>
+        <button class="tab" data-filter="HIGH">高風險 (HIGH)</button>
+        <button class="tab" data-filter="8-K 4.01">換會計師 (4.01)</button>
+        <button class="tab" data-filter="8-K 5.02">高管閃辭 (5.02)</button>
+        <button class="tab" data-filter="Form 4">內部人 (Form 4)</button>
+      </div>
+      <input class="search" id="searchInput" type="search" placeholder="搜尋公司名稱或關鍵字..." />
+    </div>
+
+    <div class="meta-bar" id="metaBar">載入中...</div>
+    <div class="grid" id="alertGrid"></div>
+
+    <footer>
+      免責聲明：本站資料皆整理自美國證券交易委員會（SEC EDGAR）公開申報資訊，並由自動化程式與 AI 輔助摘要，僅供投資研究與風險排雷參考，不構成任何投資買賣建議。
+    </footer>
+  </div>
+
+  <script>
+    let allAlerts = [];
+    let currentFilter = 'ALL';
+
+    function render() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filtered = allAlerts.filter(a => {
+        const matchTab = currentFilter === 'ALL'
+          || a.risk_level === currentFilter
+          || a.signal_tag === currentFilter;
+        const matchQuery = !q || `${a.company} ${a.headline} ${a.q1_departure_or_change}`.toLowerCase().includes(q);
+        return matchTab && matchQuery;
+      });
+
+      const grid = document.getElementById('alertGrid');
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="card">目前沒有符合篩選條件的異常申報紀錄。</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(a => `
+        <article class="card ${a.risk_level}">
+          <div class="card-head">
+            <span class="company">${a.company}</span>
+            <span class="pill ${a.risk_level}">${a.risk_level} · ${a.category_label}</span>
+          </div>
+          <div class="headline">${a.headline}</div>
+          <div class="q-list">
+            <div class="q-item"><strong>1. 異常度判讀：</strong>${a.q1_departure_or_change}</div>
+            <div class="q-item"><strong>2. 疑點線索：</strong>${a.q2_pattern_clue}</div>
+            <div class="q-item"><strong>3. 財報檢核點：</strong>${a.q3_investor_action}</div>
+          </div>
+          <div class="card-foot">
+            <span>申報時間：${(a.updated || '').slice(0, 16).replace('T', ' ')} UTC</span>
+            <a href="${a.sec_url}" target="_blank" rel="noopener">查閱 SEC 原始文件 ↗</a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    document.getElementById('tabs').addEventListener('click', e => {
+      if (!e.target.classList.contains('tab')) return;
+      document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      currentFilter = e.target.dataset.filter;
+      render();
+    });
+
+    document.getElementById('searchInput').addEventListener('input', render);
+
+    fetch('./data/alerts.json')
+      .then(r => r.json())
+      .then(data => {
+        allAlerts = data.alerts || [];
+        document.getElementById('metaBar').textContent =
+          `最後自動掃描時間：${data.last_updated_utc || '未知'}｜目前收錄 ${allAlerts.length} 筆訊號`;
+        render();
+      })
+      .catch(() => {
+        document.getElementById('metaBar').textContent = '請透過本地伺服器或 Vercel/Cloudflare Pages 開啟以載入 alerts.json。';
+      });
+  </script>
+</body>
+</html>

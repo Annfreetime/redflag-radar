@@ -1,0 +1,51 @@
+{
+  "last_updated_utc": "2026-12-25T06:30:00Z",
+  "total_alerts": 3,
+  "alerts": [
+    {
+      "id": "demo-8k-401",
+      "company": "[範例模擬] Apex Cloud Holdings Inc.",
+      "cik": "0000000001",
+      "signal_tag": "8-K 4.01",
+      "updated": "2026-12-24T21:15:00Z",
+      "sec_url": "https://www.sec.gov/edgar/searchedgar/companysearch",
+      "is_demo": true,
+      "risk_level": "HIGH",
+      "category_label": "換會計師(8-K 4.01)",
+      "headline": "年報發布前夕無預警更換查核會計師事務所",
+      "q1_departure_or_change": "屬高風險異常訊號。原四大會計師事務所在年報簽證前主動辭任，而非例行輪調。",
+      "q2_pattern_clue": "申報書提及雙方在「軟體授權收入認列時點」存在會計見解分歧，常見於提前認列營收。",
+      "q3_investor_action": "立即檢核近 4 季「營業現金流 ÷ 稅後淨利」是否低於 0.7，並比對遞延收入與應收帳款暴增幅度。"
+    },
+    {
+      "id": "demo-8k-502",
+      "company": "[範例模擬] Meridian Biotech Corp.",
+      "cik": "0000000002",
+      "signal_tag": "8-K 5.02",
+      "updated": "2026-12-24T19:40:00Z",
+      "sec_url": "https://www.sec.gov/edgar/searchedgar/companysearch",
+      "is_demo": true,
+      "risk_level": "MEDIUM",
+      "category_label": "高管閃辭(8-K 5.02)",
+      "headline": "財務長（CFO）上任未滿 14 個月即時離職",
+      "q1_departure_or_change": "偏向警訊。公告僅稱「尋求其他發展」且未設過渡交接期，同時放棄未歸屬股權激勵。",
+      "q2_pattern_clue": "前任財務長離職前兩週剛公告短期債務展延，需留意流動性壓力。",
+      "q3_investor_action": "檢查「現金及約當現金」是否足以覆蓋未來 12 個月到期短債與季度燒錢率（Burn Rate）。"
+    },
+    {
+      "id": "demo-form4",
+      "company": "[範例模擬] Summit Industrial Systems",
+      "cik": "0000000003",
+      "signal_tag": "Form 4",
+      "updated": "2026-12-24T17:05:00Z",
+      "sec_url": "https://www.sec.gov/edgar/searchedgar/companysearch",
+      "is_demo": true,
+      "risk_level": "LOW",
+      "category_label": "內部人異動(Form 4)",
+      "headline": "執行長依 10b5-1 預定計畫減持 2% 持股",
+      "q1_departure_or_change": "屬低風險例行交易。該筆賣出係於 6 個月前預先設定之 10b5-1 自動售股計畫。",
+      "q2_pattern_clue": "減持後執行長仍持有超過 12% 流通股，利益與股東高度一致，暫無跳船跡象。",
+      "q3_investor_action": "持續追蹤未來兩季是否出現多位高管「非 10b5-1 計畫」的集中拋售即可。"
+    }
+  ]
+}

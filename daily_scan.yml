@@ -1,0 +1,36 @@
+name: Daily SEC Red-Flag Scan
+
+on:
+  schedule:
+    # 23:00 UTC = 07:00 Taiwan Time (UTC+8) every day
+    - cron: '0 23 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scan-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run SEC Red-Flag Scanner
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 scripts/sec_redflag_scanner.py
+
+      - name: Commit updated alerts and newsletter draft
+        run: |
+          git config user.name "RedFlagRadar Bot"
+          git config user.email "bot@redflagradar.local"
+          git add site/data/alerts.json site/newsletter_draft.md
+          git diff --staged --quiet || git commit -m "chore: daily SEC red-flag update"
+          git push
