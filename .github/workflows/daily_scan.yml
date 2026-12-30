@@ -26,17 +26,25 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Run SEC Red-Flag Scanner
+      - name: Auto-locate and run SEC Red-Flag Scanner
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python3 scripts/sec_redflag_scanner.py
+        run: |
+          SCANNER=$(find . -name "sec_redflag_scanner.py" | head -n 1)
+          if [ -z "$SCANNER" ]; then
+            echo "ERROR: 找不到 sec_redflag_scanner.py，目前專案檔案如下："
+            find . -maxdepth 3 -not -path '*/.*'
+            exit 1
+          fi
+          echo "Found scanner at: $SCANNER"
+          python3 "$SCANNER"
 
       - name: Commit updated alerts and newsletter draft
         run: |
           git config user.name "RedFlagRadar Bot"
           git config user.email "bot@redflagradar.local"
-          git add site/data/alerts.json site/newsletter_draft.md
+          git add -A
           git diff --staged --quiet || git commit -m "chore: daily SEC red-flag update"
           git push
 
@@ -50,13 +58,21 @@ jobs:
       - name: Checkout latest commit
         uses: actions/checkout@v4
 
+      - name: Auto-locate site directory
+        id: find_site
+        run: |
+          SITE_DIR=$(find . -type d -name "site" | head -n 1)
+          SITE_DIR=${SITE_DIR#./}
+          echo "Found site dir: $SITE_DIR"
+          echo "site_dir=$SITE_DIR" >> "$GITHUB_OUTPUT"
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: 'site'
+          path: ${{ steps.find_site.outputs.site_dir }}
 
       - name: Deploy to GitHub Pages
         id: deployment
