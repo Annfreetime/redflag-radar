@@ -61,8 +61,8 @@ jobs:
       - name: Auto-locate site directory
         id: find_site
         run: |
-          SITE_DIR=$(find . -type d -name "site" | head -n 1)
-          SITE_DIR=${SITE_DIR#./}
+          INDEX_FILE=$(find . -name "index.html" -not -path "./.git/*" | head -n 1)
+          SITE_DIR=$( [ -n "$INDEX_FILE" ] && dirname "$INDEX_FILE" || echo "." )
           echo "Found site dir: $SITE_DIR"
           echo "site_dir=$SITE_DIR" >> "$GITHUB_OUTPUT"
 
